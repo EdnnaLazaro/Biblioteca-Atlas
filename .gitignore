@@ -1,0 +1,23 @@
+# Dependencias y artefactos de compilación
+node_modules/
+dist/
+coverage/
+.nyc_output/
+
+# Configuración privada
+.env
+.env.*
+!.env.example
+*.log
+
+# Almacenamiento local y resultados de pruebas
+/storage/
+test-results/
+playwright-report/
+atlas-demo-report/
+
+# Configuración del editor y archivos del sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

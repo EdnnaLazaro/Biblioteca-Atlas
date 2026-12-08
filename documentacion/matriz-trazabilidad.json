@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "P001",
+    "title": "Registro de cuenta institucional",
+    "page": 20,
+    "operation": "POST /api/auth/register",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts"
+    ],
+    "test": "src/pruebas/integracion-db.prueba.ts",
+    "evidence": "D",
+    "note": "Registro sin privilegios y correo duplicado."
+  },
+  {
+    "id": "P002",
+    "title": "Inicio de sesión",
+    "page": 21,
+    "operation": "POST /api/auth/login",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts"
+    ],
+    "test": "src/pruebas/integracion-db.prueba.ts",
+    "evidence": "D",
+    "note": "Login correcto y clave incorrecta."
+  },
+  {
+    "id": "P003",
+    "title": "Renovación de sesión JWT",
+    "page": 22,
+    "operation": "POST /api/auth/refresh",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts",
+      "src/modulos/seguridad/servicios/tokens.ts"
+    ],
+    "test": "src/pruebas/integracion-db.prueba.ts",
+    "evidence": "D",
+    "note": "Rotación de refresh y rechazo de reutilización."
+  },
+  {
+    "id": "P004",
+    "title": "Cierre de sesión",
+    "page": 23,
+    "operation": "POST /api/auth/logout",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts"
+    ],
+    "test": "src/pruebas/integracion-db.prueba.ts",
+    "evidence": "D",
+    "note": "Revocación al cerrar y rechazo de renovación."
+  },
+  {
+    "id": "P005",
+    "title": "Consulta del perfil personal",
+    "page": 24,
+    "operation": "GET /api/auth/me",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts",
+      "src/modulos/seguridad/intermediarios/autenticacion.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "D",
+    "note": "Perfil sin hash y acceso autenticado."
+  },
+  {
+    "id": "P006",
+    "title": "Consulta de usuarios registrados",
+    "page": 25,
+    "operation": "GET /api/usuarios",
+    "files": [
+      "src/modulos/seguridad/servicios/UsuariosServicio.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "P",
+    "note": "Rechazo de listado para OPERATOR. Alcance no comprobado: Listado administrativo."
+  },
+  {
+    "id": "P007",
+    "title": "Registro administrativo de operador",
+    "page": 26,
+    "operation": "POST /api/usuarios/operadores",
+    "files": [
+      "src/modulos/seguridad/servicios/UsuariosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-db.prueba.ts",
+    "evidence": "D",
+    "note": "Alta de operador por ADMIN sin ampliar roles ajenos."
+  },
+  {
+    "id": "P008",
+    "title": "Consulta individual de usuario",
+    "page": 27,
+    "operation": "GET /api/usuarios/:idUsuario",
+    "files": [
+      "src/modulos/seguridad/servicios/UsuariosServicio.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "D",
+    "note": "Protección contra lectura de otro usuario."
+  },
+  {
+    "id": "P009",
+    "title": "Activación y desactivación de cuenta",
+    "page": 28,
+    "operation": "PATCH /api/usuarios/:idUsuario/estado",
+    "files": [
+      "src/modulos/seguridad/servicios/UsuariosServicio.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "P",
+    "note": "Rechazo de token de cuenta inactiva. Alcance no comprobado: Cambio de estado y restricciones administrativas."
+  },
+  {
+    "id": "P010",
+    "title": "Asignación y modificación de roles",
+    "page": 29,
+    "operation": "PUT /api/usuarios/:idUsuario/roles",
+    "files": [
+      "src/modulos/seguridad/servicios/UsuariosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-roles.prueba.ts",
+    "evidence": "P",
+    "note": "ADMIN no puede reasignar roles. Alcance no comprobado: Asignación válida y restricciones completas."
+  },
+  {
+    "id": "P011",
+    "title": "Consulta y búsqueda de libros",
+    "page": 30,
+    "operation": "GET /api/libros",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo-db.prueba.ts",
+    "evidence": "D",
+    "note": "Búsqueda por título."
+  },
+  {
+    "id": "P012",
+    "title": "Registro de libro",
+    "page": 31,
+    "operation": "POST /api/libros",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo-db.prueba.ts",
+    "evidence": "D",
+    "note": "Creación de libro en PostgreSQL."
+  },
+  {
+    "id": "P013",
+    "title": "Consulta del detalle bibliográfico",
+    "page": 32,
+    "operation": "GET /api/libros/:idLibro",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo.prueba.ts",
+    "evidence": "P",
+    "note": "Acceso al catálogo. Alcance no comprobado: Consulta individual específica."
+  },
+  {
+    "id": "P014",
+    "title": "Actualización de información bibliográfica",
+    "page": 33,
+    "operation": "PATCH /api/libros/:idLibro",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo.prueba.ts",
+    "evidence": "P",
+    "note": "Validaciones de catálogo. Alcance no comprobado: Actualización bibliográfica persistida."
+  },
+  {
+    "id": "P015",
+    "title": "Baja lógica de libro",
+    "page": 34,
+    "operation": "DELETE /api/libros/:idLibro",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo-db.prueba.ts",
+    "evidence": "D",
+    "note": "Baja lógica y conservación histórica. Alcance no comprobado: Caso de ejemplar prestado."
+  },
+  {
+    "id": "P016",
+    "title": "Consulta de ejemplares de un libro",
+    "page": 35,
+    "operation": "GET /api/libros/:idLibro/ejemplares",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo.prueba.ts",
+    "evidence": "P",
+    "note": "Acceso al catálogo. Alcance no comprobado: Consulta específica de ejemplares."
+  },
+  {
+    "id": "P017",
+    "title": "Registro de ejemplar físico",
+    "page": 36,
+    "operation": "POST /api/libros/:idLibro/ejemplares",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo-db.prueba.ts",
+    "evidence": "D",
+    "note": "Registro y rechazo de código duplicado."
+  },
+  {
+    "id": "P018",
+    "title": "Actualización de ejemplar y su estado",
+    "page": 37,
+    "operation": "PATCH /api/ejemplares/:idEjemplar",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo-db.prueba.ts",
+    "evidence": "D",
+    "note": "Cambio a mantenimiento; restricciones adicionales en catalogo.test.ts."
+  },
+  {
+    "id": "P019",
+    "title": "Presentación de solicitud de membresía",
+    "page": 38,
+    "operation": "POST /api/miembros/solicitud",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-db.prueba.ts",
+    "evidence": "D",
+    "note": "Solicitud pendiente y rechazo de duplicados."
+  },
+  {
+    "id": "P020",
+    "title": "Consulta del estado de solicitud propia",
+    "page": 39,
+    "operation": "GET /api/miembros/solicitud/yo",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-db.prueba.ts",
+    "evidence": "P",
+    "note": "Solicitud pendiente y membresía aprobada. Alcance no comprobado: Consulta propia en todos los estados."
+  },
+  {
+    "id": "P021",
+    "title": "Consulta de solicitudes pendientes",
+    "page": 40,
+    "operation": "GET /api/miembros/solicitudes/pendientes",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-roles.prueba.ts",
+    "evidence": "P",
+    "note": "Acceso administrativo restringido. Alcance no comprobado: Listado positivo."
+  },
+  {
+    "id": "P022",
+    "title": "Evaluación, aprobación o rechazo de solicitud",
+    "page": 41,
+    "operation": "PATCH /api/miembros/solicitudes/:idSolicitud/resolver",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-db.prueba.ts",
+    "evidence": "D",
+    "note": "Aprobación y rechazo de segunda aprobación. Alcance no comprobado: Rama de rechazo persistido."
+  },
+  {
+    "id": "P023",
+    "title": "Consulta del perfil de lector propio",
+    "page": 42,
+    "operation": "GET /api/miembros/yo",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros-db.prueba.ts",
+    "evidence": "D",
+    "note": "Perfil propio sin exponer otras cuentas."
+  },
+  {
+    "id": "P024",
+    "title": "Búsqueda de usuarios disponibles para membresía",
+    "page": 43,
+    "operation": "GET /api/miembros/usuarios-disponibles",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros.prueba.ts",
+    "evidence": "P",
+    "note": "Autorización de miembros. Alcance no comprobado: Selección positiva de usuarios elegibles."
+  },
+  {
+    "id": "P025",
+    "title": "Consulta de miembros registrados",
+    "page": 44,
+    "operation": "GET /api/miembros",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros.prueba.ts",
+    "evidence": "P",
+    "note": "Restricciones de listado. Alcance no comprobado: Consulta administrativa positiva."
+  },
+  {
+    "id": "P026",
+    "title": "Registro administrativo de miembro",
+    "page": 45,
+    "operation": "POST /api/miembros",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros-db.prueba.ts",
+    "evidence": "D",
+    "note": "Vinculación de cuenta activa y prevención de perfil duplicado."
+  },
+  {
+    "id": "P027",
+    "title": "Consulta individual de miembro",
+    "page": 46,
+    "operation": "GET /api/miembros/:idMiembro",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros.prueba.ts",
+    "evidence": "P",
+    "note": "Permisos y DTO. Alcance no comprobado: Consulta administrativa individual positiva."
+  },
+  {
+    "id": "P028",
+    "title": "Actualización de información de miembro",
+    "page": 47,
+    "operation": "PATCH /api/miembros/:idMiembro",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros.prueba.ts",
+    "evidence": "P",
+    "note": "DTO y cambios requeridos. Alcance no comprobado: Edición persistida y unicidad durante edición."
+  },
+  {
+    "id": "P029",
+    "title": "Habilitación y deshabilitación de miembro",
+    "page": 48,
+    "operation": "PATCH /api/miembros/:idMiembro/estado",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/miembros-db.prueba.ts",
+    "evidence": "D",
+    "note": "Deshabilitación sin borrar. Alcance no comprobado: Reactivación."
+  },
+  {
+    "id": "P030",
+    "title": "Consulta del historial personal de préstamos",
+    "page": 49,
+    "operation": "GET /api/prestamos/mios",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Historial exclusivamente propio."
+  },
+  {
+    "id": "P031",
+    "title": "Selección de lectores y ejemplares para préstamo",
+    "page": 50,
+    "operation": "GET /api/prestamos/opciones",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos.prueba.ts",
+    "evidence": "P",
+    "note": "Cuenta general sin acceso a opciones. Alcance no comprobado: Selección positiva y filtros."
+  },
+  {
+    "id": "P032",
+    "title": "Consulta administrativa de préstamos",
+    "page": 51,
+    "operation": "GET /api/prestamos",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "P",
+    "note": "Restricciones globales y reglas de préstamos. Alcance no comprobado: Listado administrativo positivo."
+  },
+  {
+    "id": "P033",
+    "title": "Registro de préstamo bibliotecario",
+    "page": 52,
+    "operation": "POST /api/prestamos",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Préstamo, vencimiento, límites y concurrencia."
+  },
+  {
+    "id": "P034",
+    "title": "Consulta individual de préstamo",
+    "page": 53,
+    "operation": "GET /api/prestamos/:idPrestamo",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos.prueba.ts",
+    "evidence": "P",
+    "note": "Autorización general de préstamos. Alcance no comprobado: Consulta individual por propietario."
+  },
+  {
+    "id": "P035",
+    "title": "Registro de devolución de ejemplar",
+    "page": 54,
+    "operation": "POST /api/prestamos/:idPrestamo/devolucion",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Devolución atómica y rechazo de repetición."
+  },
+  {
+    "id": "P036",
+    "title": "Consulta y búsqueda de proyectos",
+    "page": 55,
+    "operation": "GET /api/proyectos",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Listado mediante contrato y exclusión de proyectos eliminados."
+  },
+  {
+    "id": "P037",
+    "title": "Creación de proyecto",
+    "page": 56,
+    "operation": "POST /api/proyectos",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Creación con responsable e integrante."
+  },
+  {
+    "id": "P038",
+    "title": "Consulta del detalle de proyecto",
+    "page": 57,
+    "operation": "GET /api/proyectos/:idProyecto",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Acceso al proyecto y restricciones de pertenencia."
+  },
+  {
+    "id": "P039",
+    "title": "Actualización de proyecto y su estado",
+    "page": 58,
+    "operation": "PATCH /api/proyectos/:idProyecto",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Actualización de estado y fechas."
+  },
+  {
+    "id": "P040",
+    "title": "Baja lógica de proyecto",
+    "page": 59,
+    "operation": "DELETE /api/proyectos/:idProyecto",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Baja lógica y exclusión del listado."
+  },
+  {
+    "id": "P041",
+    "title": "Consulta de personal disponible",
+    "page": 60,
+    "operation": "GET /api/proyectos/:idProyecto/usuarios-disponibles",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Selector con roles vigentes y exclusión de vinculados."
+  },
+  {
+    "id": "P042",
+    "title": "Incorporación de integrante al proyecto",
+    "page": 61,
+    "operation": "POST /api/proyectos/:idProyecto/miembros",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Alta de integrante y rechazo de duplicados."
+  },
+  {
+    "id": "P043",
+    "title": "Retiro de integrante del proyecto",
+    "page": 62,
+    "operation": "DELETE /api/proyectos/:idProyecto/miembros/:idUsuario",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "P",
+    "note": "Bloqueo de retiro del responsable. Alcance no comprobado: Retiro permitido (tareas-db cubre asignaciones)."
+  },
+  {
+    "id": "P044",
+    "title": "Consulta general de tareas",
+    "page": 63,
+    "operation": "GET /api/tareas",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "P",
+    "note": "Visibilidad por asignación. Alcance no comprobado: Listado global positivo y filtros."
+  },
+  {
+    "id": "P045",
+    "title": "Consulta de tareas propias",
+    "page": 64,
+    "operation": "GET /api/tareas/mis",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "P",
+    "note": "Operador ve su tarea. Alcance no comprobado: Consulta específica de tareas propias."
+  },
+  {
+    "id": "P046",
+    "title": "Creación de tarea",
+    "page": 65,
+    "operation": "POST /api/tareas",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Creación de tarea asignada y rechazo de cuenta ajena."
+  },
+  {
+    "id": "P047",
+    "title": "Consulta individual de tarea",
+    "page": 66,
+    "operation": "GET /api/tareas/:idTarea",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Acceso del asignado y rechazo de operador ajeno."
+  },
+  {
+    "id": "P048",
+    "title": "Actualización de información de tarea",
+    "page": 67,
+    "operation": "PATCH /api/tareas/:idTarea",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas.prueba.ts",
+    "evidence": "P",
+    "note": "DTO y permisos. Alcance no comprobado: Edición positiva persistida."
+  },
+  {
+    "id": "P049",
+    "title": "Cambio de estado de tarea",
+    "page": 68,
+    "operation": "PATCH /api/tareas/:idTarea/estado",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Cambio autorizado con historial."
+  },
+  {
+    "id": "P050",
+    "title": "Consulta del historial de estados",
+    "page": 69,
+    "operation": "GET /api/tareas/:idTarea/historial",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "P",
+    "note": "Historial generado. Alcance no comprobado: Consulta de la ruta específica y su autorización."
+  },
+  {
+    "id": "P051",
+    "title": "Baja lógica de tarea",
+    "page": 70,
+    "operation": "DELETE /api/tareas/:idTarea",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Baja lógica con conservación histórica."
+  },
+  {
+    "id": "P052",
+    "title": "Consulta de personal asignable",
+    "page": 71,
+    "operation": "GET /api/tareas/:idTarea/usuarios-disponibles",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas.prueba.ts",
+    "evidence": "P",
+    "note": "Roles, IDs y validación de personas. Alcance no comprobado: Selección positiva."
+  },
+  {
+    "id": "P053",
+    "title": "Asignación de tarea a integrante",
+    "page": 72,
+    "operation": "POST /api/tareas/:idTarea/asignaciones",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Asignación, duplicados y pertenencia."
+  },
+  {
+    "id": "P054",
+    "title": "Retiro de asignación",
+    "page": 73,
+    "operation": "DELETE /api/tareas/:idTarea/asignaciones/:idUsuario",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "P",
+    "note": "Restricciones de asignación. Alcance no comprobado: Retiro permitido y auditoría."
+  },
+  {
+    "id": "P055",
+    "title": "Consulta de seguimientos de tarea",
+    "page": 74,
+    "operation": "GET /api/tareas/:idTarea/seguimientos",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/seguimientos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Consulta filtrada y acceso por pertenencia/asignación."
+  },
+  {
+    "id": "P056",
+    "title": "Registro de comentario o seguimiento",
+    "page": 75,
+    "operation": "POST /api/tareas/:idTarea/seguimientos",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/seguimientos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Publicación con autor y restricciones por rol/estado."
+  },
+  {
+    "id": "P057",
+    "title": "Consulta y filtrado de registros de auditoría",
+    "page": 76,
+    "operation": "GET /api/auditoria",
+    "files": [
+      "src/modulos/auditoria/servicios/AuditoriaServicio.ts"
+    ],
+    "test": "src/pruebas/auditoria-db.prueba.ts",
+    "evidence": "D",
+    "note": "Consulta y filtrado; acceso restringido."
+  },
+  {
+    "id": "P058",
+    "title": "Consulta del buzón de notificaciones",
+    "page": 77,
+    "operation": "GET /api/notificaciones",
+    "files": [
+      "src/modulos/notificaciones/servicios/NotificacionesServicio.ts"
+    ],
+    "test": "src/pruebas/notificaciones-db.prueba.ts",
+    "evidence": "D",
+    "note": "Buzón propio y aislamiento."
+  },
+  {
+    "id": "P059",
+    "title": "Consulta del contador de notificaciones no leídas",
+    "page": 78,
+    "operation": "GET /api/notificaciones/resumen",
+    "files": [
+      "src/modulos/notificaciones/servicios/NotificacionesServicio.ts"
+    ],
+    "test": "src/pruebas/notificaciones.prueba.ts",
+    "evidence": "D",
+    "note": "Contador únicamente del usuario."
+  },
+  {
+    "id": "P060",
+    "title": "Marcado individual de notificación como leída",
+    "page": 79,
+    "operation": "PATCH /api/notificaciones/:idNotificacion/leer",
+    "files": [
+      "src/modulos/notificaciones/servicios/NotificacionesServicio.ts"
+    ],
+    "test": "src/pruebas/notificaciones-db.prueba.ts",
+    "evidence": "D",
+    "note": "Marcado por propietario y rechazo de tercero."
+  },
+  {
+    "id": "P061",
+    "title": "Marcado masivo de notificaciones como leídas",
+    "page": 80,
+    "operation": "PATCH /api/notificaciones/leer-todas",
+    "files": [
+      "src/modulos/notificaciones/servicios/NotificacionesServicio.ts"
+    ],
+    "test": "src/pruebas/notificaciones.prueba.ts",
+    "evidence": "D",
+    "note": "Actualización limitada a id_usuario; prueba aislada."
+  },
+  {
+    "id": "P062",
+    "title": "Generación de resumen estadístico",
+    "page": 81,
+    "operation": "GET /api/reportes/resumen",
+    "files": [
+      "src/modulos/reportes/servicios/ReportesServicio.ts"
+    ],
+    "test": "src/pruebas/reportes-db.prueba.ts",
+    "evidence": "D",
+    "note": "Resumen real y autorización."
+  },
+  {
+    "id": "P063",
+    "title": "Exportación de reporte bibliotecario CSV",
+    "page": 82,
+    "operation": "GET /api/reportes/biblioteca.csv",
+    "files": [
+      "src/modulos/reportes/servicios/ReportesServicio.ts"
+    ],
+    "test": "src/pruebas/reportes.prueba.ts",
+    "evidence": "D",
+    "note": "CSV autorizado, UTF-8 y escape. Alcance no comprobado: Dataset bibliotecario integral específico."
+  },
+  {
+    "id": "P064",
+    "title": "Exportación de reporte PMS CSV",
+    "page": 83,
+    "operation": "GET /api/reportes/pms.csv",
+    "files": [
+      "src/modulos/reportes/servicios/ReportesServicio.ts"
+    ],
+    "test": "src/pruebas/reportes-db.prueba.ts",
+    "evidence": "D",
+    "note": "CSV refleja asignaciones reales."
+  },
+  {
+    "id": "P065",
+    "title": "Consulta de archivos adjuntos",
+    "page": 84,
+    "operation": "GET /api/adjuntos/:tipoAdjunto/:idRecursoAdjunto",
+    "files": [
+      "src/modulos/adjuntos/rutas.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "P",
+    "note": "Validación de archivos. Alcance no comprobado: Consulta de metadatos y permisos."
+  },
+  {
+    "id": "P066",
+    "title": "Carga de archivo adjunto",
+    "page": 85,
+    "operation": "POST /api/adjuntos/:tipoAdjunto/:idRecursoAdjunto",
+    "files": [
+      "src/modulos/adjuntos/rutas.ts",
+      "src/modulos/adjuntos/validacion.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "P",
+    "note": "Firma, extensión, traversal y tamaño. Alcance no comprobado: Carga persistida y compensación."
+  },
+  {
+    "id": "P067",
+    "title": "Descarga de archivo adjunto",
+    "page": 86,
+    "operation": "GET /api/adjuntos/:idAdjunto/descarga/archivo",
+    "files": [
+      "src/modulos/adjuntos/rutas.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "P",
+    "note": "Validación del archivo. Alcance no comprobado: Descarga privada y archivo ausente."
+  },
+  {
+    "id": "P068",
+    "title": "Eliminación lógica de archivo adjunto",
+    "page": 87,
+    "operation": "DELETE /api/adjuntos/:idAdjunto",
+    "files": [
+      "src/modulos/adjuntos/rutas.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "P",
+    "note": "Validación de archivos. Alcance no comprobado: Baja lógica y auditoría."
+  },
+  {
+    "id": "P069",
+    "title": "Consulta de configuración del sistema",
+    "page": 88,
+    "operation": "GET /api/configuraciones",
+    "files": [
+      "src/modulos/configuraciones/rutas.ts"
+    ],
+    "test": "src/pruebas/configuraciones.prueba.ts",
+    "evidence": "P",
+    "note": "DTO y permisos de escritura. Alcance no comprobado: Consulta con PostgreSQL."
+  },
+  {
+    "id": "P070",
+    "title": "Actualización de preferencias del sistema",
+    "page": 89,
+    "operation": "PUT /api/configuraciones",
+    "files": [
+      "src/modulos/configuraciones/rutas.ts"
+    ],
+    "test": "src/pruebas/configuraciones.prueba.ts",
+    "evidence": "P",
+    "note": "DTO y prohibición de escritura a operador. Alcance no comprobado: Actualización persistida y auditoría."
+  },
+  {
+    "id": "P071",
+    "title": "Consulta del tablero de indicadores del proyecto",
+    "page": 90,
+    "operation": "GET /api/projects/:idProyecto/dashboard",
+    "files": [
+      "src/modulos/pms/servicios/LecturasCachePms.ts",
+      "src/modulos/pms/rutas/contrato.rutas.ts"
+    ],
+    "test": "src/pruebas/cache-pms.prueba.ts",
+    "evidence": "P",
+    "note": "Caché, alcance y TTL. Alcance no comprobado: Cálculo de indicadores de proyecto con datos reales."
+  },
+  {
+    "id": "P072",
+    "title": "Consulta de métricas generales PMS",
+    "page": 91,
+    "operation": "GET /api/metrics",
+    "files": [
+      "src/modulos/pms/servicios/LecturasCachePms.ts",
+      "src/modulos/pms/rutas/contrato.rutas.ts"
+    ],
+    "test": "src/pruebas/cache-pms.prueba.ts",
+    "evidence": "P",
+    "note": "Caché, alcance y TTL. Alcance no comprobado: Cálculo integral de métricas con datos reales."
+  },
+  {
+    "id": "SP001",
+    "title": "Validación del dominio de correo institucional",
+    "page": 92,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/dtos/seguridad.dto.ts"
+    ],
+    "test": "src/pruebas/dtos.prueba.ts",
+    "evidence": "D",
+    "note": "Dominios institucionales permitidos."
+  },
+  {
+    "id": "SP002",
+    "title": "Validación de credenciales de acceso",
+    "page": 93,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts"
+    ],
+    "test": "src/pruebas/integracion-db.prueba.ts",
+    "evidence": "D",
+    "note": "Clave incorrecta y login correcto."
+  },
+  {
+    "id": "SP003",
+    "title": "Generación de tokens y registro de sesión",
+    "page": 94,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts",
+      "src/modulos/seguridad/servicios/tokens.ts"
+    ],
+    "test": "src/pruebas/tokens.prueba.ts",
+    "evidence": "D",
+    "note": "Emisión de access/refresh; sesiones ejercitadas en integracion-db."
+  },
+  {
+    "id": "SP004",
+    "title": "Validación de token de acceso JWT",
+    "page": 95,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/intermediarios/autenticacion.ts",
+      "src/modulos/seguridad/servicios/tokens.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "D",
+    "note": "Rechazo sin bearer, de refresh como access e inactivo."
+  },
+  {
+    "id": "SP005",
+    "title": "Rotación y revocación de refresh token",
+    "page": 96,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/servicios/AutenticacionServicio.ts"
+    ],
+    "test": "src/pruebas/integracion-db.prueba.ts",
+    "evidence": "D",
+    "note": "Rotación y revocación de sesión."
+  },
+  {
+    "id": "SP006",
+    "title": "Verificación de roles y permisos",
+    "page": 97,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/intermediarios/autenticacion.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "D",
+    "note": "Roles vigentes frente a JWT con privilegios anteriores."
+  },
+  {
+    "id": "SP007",
+    "title": "Revocación de sesiones por desactivación de cuenta",
+    "page": 98,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/servicios/UsuariosServicio.ts"
+    ],
+    "test": "src/pruebas/http-seguridad.prueba.ts",
+    "evidence": "P",
+    "note": "Cuenta inactiva rechazada. Alcance no comprobado: Revocación transaccional del token de renovación al desactivar."
+  },
+  {
+    "id": "SP008",
+    "title": "Validación de disponibilidad de libro para baja lógica",
+    "page": 99,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo-db.prueba.ts",
+    "evidence": "P",
+    "note": "Baja lógica comprobada. Alcance no comprobado: Bloqueo explícito por ejemplares prestados."
+  },
+  {
+    "id": "SP009",
+    "title": "Validación de cambios de estado de ejemplar",
+    "page": 100,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/CatalogoServicio.ts"
+    ],
+    "test": "src/pruebas/catalogo.prueba.ts",
+    "evidence": "D",
+    "note": "Rechazo de ON_LOAN manual y creación en préstamo; transición a mantenimiento en catalogo-db."
+  },
+  {
+    "id": "SP010",
+    "title": "Validación de elegibilidad del solicitante de membresía",
+    "page": 101,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-db.prueba.ts",
+    "evidence": "D",
+    "note": "Solicitud pendiente y duplicados. Alcance no comprobado: Todos los estados de elegibilidad."
+  },
+  {
+    "id": "SP011",
+    "title": "Generación de matrícula durante aprobación",
+    "page": 102,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/MiembrosServicio.ts"
+    ],
+    "test": "src/pruebas/solicitudes-db.prueba.ts",
+    "evidence": "P",
+    "note": "Aprobación probada. Alcance no comprobado: Aserción del prefijo, relleno y preservación de matrícula."
+  },
+  {
+    "id": "SP012",
+    "title": "Validación de elegibilidad del lector para préstamo",
+    "page": 103,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Acceso por lector y registro válido. Alcance no comprobado: Todas las causas de inelegibilidad."
+  },
+  {
+    "id": "SP013",
+    "title": "Verificación del límite de préstamos activos",
+    "page": 104,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Tres préstamos y concurrencia."
+  },
+  {
+    "id": "SP014",
+    "title": "Validación de disponibilidad del ejemplar",
+    "page": 105,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Rechazo de ejemplar prestado o en mantenimiento."
+  },
+  {
+    "id": "SP015",
+    "title": "Determinación de fechas de préstamo y vencimiento",
+    "page": 106,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Vencimiento exactamente a 14 días."
+  },
+  {
+    "id": "SP016",
+    "title": "Actualización de estado del ejemplar prestado",
+    "page": 107,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Cambio a ON_LOAN."
+  },
+  {
+    "id": "SP017",
+    "title": "Validación de devolución y prevención de duplicados",
+    "page": 108,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Rechazo de devolución repetida."
+  },
+  {
+    "id": "SP018",
+    "title": "Liberación del ejemplar devuelto",
+    "page": 109,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/biblioteca/servicios/PrestamosServicio.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Liberación del ejemplar y cupo en transacción."
+  },
+  {
+    "id": "SP019",
+    "title": "Validación de acceso al proyecto",
+    "page": 110,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Acceso por pertenencia y rol."
+  },
+  {
+    "id": "SP020",
+    "title": "Incorporación automática del responsable como integrante",
+    "page": 111,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Responsable incorporado al crear."
+  },
+  {
+    "id": "SP021",
+    "title": "Validación de elegibilidad del integrante",
+    "page": 112,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Cuenta general y duplicados rechazados."
+  },
+  {
+    "id": "SP022",
+    "title": "Verificación de asignaciones antes de retirar integrante",
+    "page": 113,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/ProyectosServicio.ts",
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Impedimento de retirar integrante con asignaciones."
+  },
+  {
+    "id": "SP023",
+    "title": "Validación de elegibilidad de personal asignable",
+    "page": 114,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Rechazo de cuenta ajena y duplicados."
+  },
+  {
+    "id": "SP024",
+    "title": "Validación de permisos para cambiar estado de tarea",
+    "page": 115,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Cambio por operador asignado y rechazo del ajeno."
+  },
+  {
+    "id": "SP025",
+    "title": "Registro del historial de estados",
+    "page": 116,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/tareas-db.prueba.ts",
+    "evidence": "D",
+    "note": "Historial generado al cambiar estado."
+  },
+  {
+    "id": "SP026",
+    "title": "Generación automática de notificaciones de tareas",
+    "page": 117,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/notificaciones/servicios/NotificacionesServicio.ts"
+    ],
+    "test": "src/pruebas/notificaciones.prueba.ts",
+    "evidence": "D",
+    "note": "Avisos sin duplicados; exclusión del actor e inactivos."
+  },
+  {
+    "id": "SP027",
+    "title": "Registro transversal de auditoría",
+    "page": 118,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/seguridad/servicios/auditoria.ts"
+    ],
+    "test": "src/pruebas/prestamos-db.prueba.ts",
+    "evidence": "D",
+    "note": "Trazabilidad de préstamo y devolución; otros dominios no comprobados exhaustivamente."
+  },
+  {
+    "id": "SP028",
+    "title": "Validación y determinación del periodo de reportes",
+    "page": 119,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/reportes/servicios/ReportesServicio.ts"
+    ],
+    "test": "src/pruebas/reportes.prueba.ts",
+    "evidence": "D",
+    "note": "Rangos inválidos, extensos y parámetros extra rechazados."
+  },
+  {
+    "id": "SP029",
+    "title": "Validación de archivo adjunto",
+    "page": 120,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/adjuntos/validacion.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "D",
+    "note": "Firma, extensión, traversal y tamaño."
+  },
+  {
+    "id": "SP030",
+    "title": "Almacenamiento de archivo y registro de metadatos",
+    "page": 121,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/adjuntos/rutas.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "P",
+    "note": "Validación previa. Alcance no comprobado: Almacenamiento, metadatos y compensación."
+  },
+  {
+    "id": "SP031",
+    "title": "Validación de acceso y permisos sobre archivos adjuntos",
+    "page": 122,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/adjuntos/rutas.ts",
+      "src/modulos/pms/servicios/ProyectosServicio.ts",
+      "src/modulos/pms/servicios/TareasServicio.ts"
+    ],
+    "test": "src/pruebas/adjuntos.prueba.ts",
+    "evidence": "P",
+    "note": "Pruebas de validación de archivo. Alcance no comprobado: Autorización específica de adjuntos."
+  },
+  {
+    "id": "SP032",
+    "title": "Consulta de tareas de proyecto mediante contrato PMS",
+    "page": 123,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/rutas/contrato.rutas.ts",
+      "src/modulos/pms/servicios/LecturasCachePms.ts"
+    ],
+    "test": "src/pruebas/proyectos-db.prueba.ts",
+    "evidence": "P",
+    "note": "Contrato académico probado. Alcance no comprobado: Consulta de la ruta anidada de tareas con datos reales."
+  },
+  {
+    "id": "SP033",
+    "title": "Construcción del contexto y alcance de caché PMS",
+    "page": 124,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/modulos/pms/servicios/LecturasCachePms.ts",
+      "src/compartido/cache/cache.ts"
+    ],
+    "test": "src/pruebas/cache-pms.prueba.ts",
+    "evidence": "D",
+    "note": "Aislamiento por usuario, roles, filtros y membresía."
+  },
+  {
+    "id": "SP034",
+    "title": "Lectura y almacenamiento en caché Redis",
+    "page": 125,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/compartido/cache/cache.ts",
+      "src/compartido/cache/redis.ts"
+    ],
+    "test": "src/pruebas/cache-pms.prueba.ts",
+    "evidence": "D",
+    "note": "MISS/HIT, TTL, fallback y Redis real."
+  },
+  {
+    "id": "SP035",
+    "title": "Invalidación de caché PMS por escrituras exitosas",
+    "page": 126,
+    "operation": "Subproceso interno",
+    "files": [
+      "src/compartido/cache/cache.ts",
+      "src/compartido/cache/redis.ts"
+    ],
+    "test": "src/pruebas/cache-pms.prueba.ts",
+    "evidence": "D",
+    "note": "Invalidación por escritura exitosa y propagación entre instancias."
+  }
+]

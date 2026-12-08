@@ -1,0 +1,88 @@
+x-runtime: &runtime
+  image: ${ATLAS_ISO_IMAGE:?}
+  init: true
+  environment:
+    NODE_ENV: development
+    PORT: '3000'
+    DATABASE_URL: postgresql://atlas_iso:${ATLAS_ISO_PG_PASSWORD:?}@postgres:5432/atlas_iso
+    DATABASE_SSL_MODE: disable
+    JWT_ACCESS_SECRET: ${ATLAS_ISO_ACCESS:?}
+    JWT_REFRESH_SECRET: ${ATLAS_ISO_REFRESH:?}
+    JWT_ISSUER: atlas-aislado
+    JWT_AUDIENCE: atlas-aislado-api
+    INSTITUTIONAL_EMAIL_DOMAINS: example.invalid
+    CORS_ORIGINS: http://127.0.0.1:${ATLAS_ISO_PORT:?}
+    BCRYPT_ROUNDS: '10'
+    REDIS_URL: redis://redis-cache:6379/0
+    ATLAS_QUEUE_HOST: redis-colas
+    ATLAS_QUEUE_PORT: '6379'
+    ATLAS_REPORTS_ENABLED: 'true'
+    ATLAS_WS_ENABLED: 'true'
+    ATLAS_EMAIL_ENABLED: 'false'
+    ATLAS_ARCHIVOS_DIR: /app/storage/adjuntos
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis-cache: {condition: service_healthy}
+    redis-colas: {condition: service_healthy}
+  networks: [privada]
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: atlas_iso
+      POSTGRES_PASSWORD: ${ATLAS_ISO_PG_PASSWORD:?}
+      POSTGRES_DB: atlas_iso
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, atlas_iso, -d, atlas_iso]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [privada]
+  redis-cache:
+    image: redis:7-alpine
+    command: [redis-server, --save, '', --appendonly, 'no', --maxmemory, 128mb, --maxmemory-policy, allkeys-lru]
+    healthcheck: &redis-health
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [privada]
+  redis-colas:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, 'yes', --maxmemory-policy, noeviction]
+    volumes: [colas:/data]
+    healthcheck: *redis-health
+    networks: [privada]
+  migraciones:
+    <<: *runtime
+    command: [node, dist/base-datos/scripts/migrar.js]
+  api:
+    <<: *runtime
+    build: {context: ., dockerfile: Dockerfile}
+    depends_on:
+      migraciones: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    volumes: [adjuntos:/app/storage/adjuntos]
+  reportes:
+    <<: *runtime
+    command: [node, dist/procesadores/reportes.js]
+    depends_on:
+      migraciones: {condition: service_completed_successfully}
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ['127.0.0.1:${ATLAS_ISO_PORT:?}:80']
+    volumes: ['./despliegue/nginx/atlas-local.conf:/etc/nginx/conf.d/default.conf:ro']
+    networks: [privada]
+networks:
+  privada:
+volumes:
+  postgres:
+  colas:
+  adjuntos:

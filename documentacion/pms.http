@@ -1,0 +1,54 @@
+@base = http://localhost:3000
+@token = ACCESS_TOKEN_DE_DEMOSTRACION
+@proyecto = 1
+@tarea = 1
+
+### Diagnóstico: no requiere token
+GET {{base}}/api/health
+
+### Listado paginado académico
+GET {{base}}/api/projects?page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Consultar proyecto
+GET {{base}}/api/projects/{{proyecto}}
+Authorization: Bearer {{token}}
+
+### Crear proyecto (ADMIN / SUPER_ADMIN / MANAGER)
+POST {{base}}/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nombre":"Proyecto de demostración","descripcion":"Proyecto de demostración","estado":"PLANNING"}
+
+### Actualización completa del proyecto
+PUT {{base}}/api/projects/{{proyecto}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nombre":"Proyecto de demostración","descripcion":"Proyecto de demostración","estado":"ACTIVE","fecha_inicio":null,"fecha_fin":null}
+
+### Crear tarea
+POST {{base}}/api/projects/{{proyecto}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"titulo":"Validar API","prioridad":"HIGH"}
+
+### Cambio de estado
+PATCH {{base}}/api/tasks/{{tarea}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"status":"IN_PROGRESS"}
+
+### Filtrar tareas
+GET {{base}}/api/projects/{{proyecto}}/tasks?status=IN_PROGRESS&page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Error 400
+GET {{base}}/api/projects?page=0
+Authorization: Bearer {{token}}
+
+### Error 401
+GET {{base}}/api/projects

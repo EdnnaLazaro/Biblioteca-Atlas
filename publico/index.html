@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biblioteca Atlas: panel de gestión bibliotecaria y de proyectos">
+  <title>Biblioteca Atlas · Panel de acceso</title>
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script src="/assets/atlas.js?v=13.1" defer></script>
+</head>
+<body>
+  <div id="acceso" class="acceso-pagina">
+    <div class="acceso-presentacion">
+      <div class="acceso-marca"><div class="brand-mark">▤</div><span>atlas<span class="marca-punto">.</span></span></div>
+      <div class="acceso-lema">
+        <span class="etiqueta-clara">BIBLIOTECA ATLAS</span>
+        <h1>Todo tu conocimiento, en un solo lugar.</h1>
+        <p>Gestiona tu biblioteca y tus proyectos en una plataforma con acceso seguro.</p>
+        <div class="acceso-ilustracion" aria-hidden="true">▤ <span>◫</span> ▤</div>
+      </div>
+      <div class="acceso-pie">Biblioteca Atlas</div>
+    </div>
+    <div class="acceso-formulario-contenedor">
+      <div class="acceso-formulario">
+        <div class="acceso-cabecera">
+          <span class="etiqueta">ACCESO SEGURO</span>
+          <h2 id="tituloFormulario">Bienvenido a Atlas</h2>
+          <p id="descripcionFormulario">Ingresa con tu cuenta para acceder al panel.</p>
+        </div>
+        <div class="pestanas-acceso" role="group" aria-label="Tipo de acceso">
+          <button type="button" id="mostrarLogin" class="pestana activa" aria-pressed="true">Iniciar sesión</button>
+          <button type="button" id="mostrarRegistro" class="pestana" aria-pressed="false">Crear cuenta</button>
+        </div>
+        <form id="formAcceso" autocomplete="on">
+          <div class="campo-entrada oculto" id="campoNombre">
+            <label for="nombre">Nombre completo</label>
+            <input class="field" type="text" id="nombre" name="nombre" minlength="2" maxlength="150" autocomplete="name">
+          </div>
+          <div class="campo-entrada">
+            <label for="correo">Correo electrónico</label>
+            <input class="field" type="email" id="correo" name="correo" required autocomplete="username" placeholder="usuario@dominio.com">
+          </div>
+          <div class="campo-entrada">
+            <label for="contrasena">Contraseña</label>
+            <input class="field" type="password" id="contrasena" name="password" required autocomplete="current-password" placeholder="Escribe tu contraseña">
+          </div>
+          <p class="nota-registro oculto" id="reglasRegistro">Utiliza un correo del dominio permitido y una contraseña de 8 caracteres o más con mayúscula, minúscula, número y símbolo.</p>
+          <div id="errorAcceso" class="mensaje-error oculto" role="alert"></div>
+          <button class="btn boton-ancho" type="submit" id="enviarAcceso">Entrar a mi cuenta</button>
+        </form>
+        <p class="pie-formulario">Accede con tu cuenta para consultar tus actividades.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="aplicacion" class="oculto">
+    <aside aria-label="Navegación de Atlas">
+      <div class="brand"><div class="brand-mark">▤</div> atlas<span class="marca-punto">.</span></div>
+      <div class="nav-caption">MENÚ PRINCIPAL</div>
+      <nav class="nav-list" aria-label="Menú principal">
+        <button type="button" class="nav active" aria-current="page" data-pagina="inicio"><span class="nav-icon" aria-hidden="true">▦</span> Panel general</button>
+        <button type="button" class="nav" data-pagina="libros"><span class="nav-icon" aria-hidden="true">▤</span> Catálogo</button>
+        <button type="button" class="nav" data-pagina="miembros"><span class="nav-icon" aria-hidden="true">◉</span> Lectores <span id="contadorSolicitudes" class="contador-pendientes oculto" aria-label="Solicitudes pendientes">0</span></button>
+        <button type="button" class="nav" data-pagina="prestamos" id="menuPrestamos"><span class="nav-icon" aria-hidden="true">⇄</span> Préstamos</button>
+        <div class="nav-caption nav-seccion oculto" id="tituloPms">PROYECTOS</div>
+        <button type="button" class="nav oculto" data-pagina="proyectos" id="menuProyectos"><span class="nav-icon" aria-hidden="true">▣</span> Proyectos</button>
+        <button type="button" class="nav oculto" data-pagina="tareas" id="menuTareas"><span class="nav-icon" aria-hidden="true">☷</span> Tareas</button>
+        <button type="button" class="nav oculto" data-pagina="notificaciones" id="menuNotificaciones"><span class="nav-icon" aria-hidden="true">♧</span> Notificaciones <span id="contadorNotificaciones" class="contador-pendientes oculto" aria-label="Notificaciones sin leer">0</span></button>
+        <div class="nav-caption nav-seccion">ADMINISTRACIÓN</div>
+        <button type="button" class="nav" data-pagina="perfil"><span class="nav-icon" aria-hidden="true">◯</span> Mi perfil</button>
+        <button type="button" class="nav oculto" data-pagina="usuarios" id="menuUsuarios"><span class="nav-icon" aria-hidden="true">♙</span> Usuarios</button>
+        <button type="button" class="nav oculto" data-pagina="auditoria" id="menuAuditoria"><span class="nav-icon" aria-hidden="true">◷</span> Auditoría</button>
+        <button type="button" class="nav oculto" data-pagina="configuraciones" id="menuConfiguraciones"><span class="nav-icon" aria-hidden="true">⋯</span> Configuración</button>
+        <button type="button" class="nav oculto" data-pagina="reportes" id="menuReportes"><span class="nav-icon" aria-hidden="true">▤</span> Reportes</button>
+      </nav>
+      <div class="side-bottom"><strong><span class="online"></span> Sesión activa</strong>Biblioteca Atlas</div>
+    </aside>
+    <main id="contenidoPrincipal">
+      <div class="topbar">
+        <div class="crumb">Biblioteca Atlas / <b id="rutaActual">Panel general</b></div>
+        <div class="admin"><div><b id="usuarioCabecera">Usuario</b><small id="rolCabecera">Cuenta activa</small></div><div class="avatar" id="inicialesCabecera">AT</div><button class="btn secondary sm" type="button" id="botonSalir">Cerrar sesión</button></div>
+      </div>
+
+      <section class="vista activa" id="vista-inicio">
+        <div class="head"><div><h1 class="page-title">Panel general</h1><p class="sub">Biblioteca Atlas</p></div></div>
+        <div class="hero"><div><h2 id="saludoUsuario">Bienvenido</h2><p id="mensajeBienvenida">Consulta el catálogo y gestiona tus actividades.</p></div></div>
+        <div class="dashboard-grid atlas-dashboard">
+          <div class="panel"><div class="panel-head"><h3>Accesos rápidos</h3></div><div class="accesos-rapidos">
+            <button type="button" class="btn secondary" data-pagina="libros">Catálogo de libros</button>
+            <button type="button" class="btn secondary" data-pagina="prestamos">Préstamos y devoluciones</button>
+            <button type="button" class="btn secondary oculto" id="accesoProyectos" data-pagina="proyectos">Mis proyectos</button>
+            <button type="button" class="btn secondary oculto" id="accesoNotificaciones" data-pagina="notificaciones">Notificaciones</button>
+          </div><div class="stat resumen-tareas" id="tarjetaResumenPms"><div class="stat-top">Mis tareas asignadas</div><div class="stat-value" id="totalMisTareasInicio">—</div><button type="button" class="btn secondary sm" data-pagina="tareas">Ver mis tareas</button></div></div>
+          <div class="panel"><div class="panel-head"><h3>Mi cuenta</h3></div><div class="ficha-resumen"><strong id="nombreResumen">—</strong><span id="correoResumen">—</span><div id="rolesResumen" class="lista-roles"></div><button class="btn secondary sm" type="button" data-pagina="perfil">Ver mi perfil</button></div></div>
+        </div>
+      </section>
+
+
+      <section class="vista" id="vista-configuraciones">
+        <div class="head"><div><h1 class="page-title">Configuración</h1><p class="sub">Preferencias generales de la plataforma.</p></div></div>
+        <div class="panel"><form id="formConfiguraciones" class="form-grid">
+          <div class="form-item wide"><label for="configBienvenida">Mensaje de bienvenida</label><input class="field" id="configBienvenida" required maxlength="180"></div>
+          <div class="form-item wide"><label for="configIntervalo">Actualización de notificaciones (segundos)</label><input class="field" id="configIntervalo" type="number" min="30" max="300" step="1" required></div>
+          <div class="form-item wide"><p id="estadoConfiguraciones" role="status"></p><button class="btn" id="guardarConfiguraciones" type="submit" disabled>Guardar cambios</button></div>
+        </form></div>
+        <div class="panel"><h3>Reglas de préstamo</h3><p>Máximo de tres préstamos activos por lector y plazo de 14 días naturales. Estas reglas no son editables.</p></div>
+      </section>
+      <section class="vista" id="vista-libros">
+        <div class="head"><div><h1 class="page-title">Catálogo de libros</h1><p class="sub">Consulta el catálogo y la disponibilidad de los ejemplares.</p></div><button type="button" class="btn oculto" id="nuevoLibro">Añadir libro</button></div>
+        <div class="panel">
+          <div class="filters">
+            <form id="formBuscarLibros" class="fila-busqueda"><label class="sr-only" for="buscarLibros">Buscar título, autor, ISBN o categoría</label><input class="field search" id="buscarLibros" maxlength="100" placeholder="Buscar por título, autor, ISBN o categoría"><button class="btn secondary" type="submit">Buscar</button></form>
+          </div>
+          <p class="muted" id="resumenLibros" aria-live="polite">Cargando catálogo...</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Libro</th><th scope="col">Autor</th><th scope="col">Categoría</th><th scope="col">ISBN</th><th scope="col">Ejemplares</th></tr></thead><tbody id="tablaLibros"><tr><td colspan="5">Cargando...</td></tr></tbody></table></div>
+          <div class="acciones-paginacion"><button type="button" class="btn secondary sm" id="librosAnterior">Anterior</button><span class="muted" id="paginaLibros">Página 1</span><button type="button" class="btn secondary sm" id="librosSiguiente">Siguiente</button></div>
+        </div>
+        <div class="panel oculto" id="detalleLibro">
+          <div class="panel-head"><div><h3 id="tituloDetalleLibro">Libro seleccionado</h3><p class="muted" id="detalleLibroInfo"></p></div><div class="acciones-catalogo"><button type="button" class="btn secondary sm oculto" id="editarLibro">Editar libro</button><button type="button" class="btn danger sm oculto" id="bajaLibro">Dar de baja</button></div></div>
+          <div class="panel-head"><h3>Ejemplares</h3><button type="button" class="btn sm oculto" id="nuevoEjemplar">Añadir ejemplar</button></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Código de inventario</th><th scope="col">Ubicación</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead><tbody id="tablaEjemplares"><tr><td colspan="4">Selecciona un libro.</td></tr></tbody></table></div>
+        </div>
+        <div class="panel oculto" id="editorLibro">
+          <div class="panel-head"><h3 id="tituloEditorLibro">Nuevo libro</h3><button type="button" class="btn secondary sm" id="cancelarLibro">Cancelar</button></div>
+          <form id="formLibro" class="form-grid">
+            <div class="form-item wide"><label for="libroTitulo">Título *</label><input id="libroTitulo" class="field" maxlength="255" required></div>
+            <div class="form-item"><label for="libroAutor">Autor</label><input id="libroAutor" class="field" maxlength="200"></div>
+            <div class="form-item"><label for="libroIsbn">ISBN</label><input id="libroIsbn" class="field" maxlength="30"></div>
+            <div class="form-item"><label for="libroCategoria">Categoría</label><input id="libroCategoria" class="field" maxlength="100"></div>
+            <div class="form-item wide"><label for="libroDescripcion">Descripción</label><textarea id="libroDescripcion" class="field" maxlength="3000" rows="3"></textarea></div>
+            <div class="form-item wide"><button class="btn" type="submit" id="guardarLibro">Guardar libro</button></div>
+          </form>
+        </div>
+        <div class="panel oculto" id="editorEjemplar">
+          <div class="panel-head"><h3>Nuevo ejemplar</h3><button type="button" class="btn secondary sm" id="cancelarEjemplar">Cancelar</button></div>
+          <form id="formEjemplar" class="form-grid">
+            <div class="form-item"><label for="codigoEjemplar">Código de inventario *</label><input id="codigoEjemplar" class="field" maxlength="80" required></div>
+            <div class="form-item"><label for="ubicacionEjemplar">Ubicación</label><input id="ubicacionEjemplar" class="field" maxlength="100"></div>
+            <div class="form-item"><label for="estadoEjemplar">Estado inicial</label><select id="estadoEjemplar" class="field"><option value="AVAILABLE">Disponible</option><option value="MAINTENANCE">Mantenimiento</option></select></div>
+            <div class="form-item wide"><button class="btn" type="submit" id="guardarEjemplar">Registrar ejemplar</button></div>
+          </form>
+        </div>
+      </section>
+
+
+
+      <section class="vista" id="vista-prestamos">
+        <div class="head"><div><h1 class="page-title">Préstamos y devoluciones</h1>
+          <p class="sub">Máximo tres préstamos activos por lector y devolución a los 14 días naturales. Solo personal autorizado registra movimientos.</p></div></div>
+        <div class="panel oculto" id="panelGestionPrestamos">
+          <div class="panel-head"><div><h3>Registrar préstamo</h3><p class="muted">Selecciona un lector aprobado y un ejemplar disponible.</p></div>
+            <button type="button" class="btn secondary sm" id="recargarOpcionesPrestamos">Actualizar opciones</button></div>
+          <form class="form-grid" id="formNuevoPrestamo">
+            <div class="form-item wide"><label for="prestamoMiembro">Lector habilitado *</label>
+              <select id="prestamoMiembro" class="field" required><option value="">Cargando lectores...</option></select></div>
+            <div class="form-item wide"><label for="prestamoEjemplar">Ejemplar disponible *</label>
+              <select id="prestamoEjemplar" class="field" required><option value="">Cargando ejemplares...</option></select></div>
+            <div class="form-item wide"><button type="submit" class="btn" id="guardarPrestamo">Registrar préstamo</button></div>
+          </form>
+          <p class="muted" id="ayudaPrestamos">La fecha del préstamo y la fecha límite se calculan automáticamente en el servidor.</p>
+        </div>
+        <div class="panel oculto" id="panelAdministrarPrestamos">
+          <div class="panel-head"><h3>Préstamos registrados</h3><button type="button" class="btn secondary sm" id="recargarPrestamos">Actualizar</button></div>
+          <form id="formFiltroPrestamos" class="fila-busqueda"><label for="filtroEstadoPrestamo">Estado</label>
+            <select class="field" id="filtroEstadoPrestamo"><option value="">Todos</option><option value="ACTIVE">Activos</option><option value="RETURNED">Devueltos</option></select>
+            <button type="submit" class="btn secondary">Filtrar</button></form>
+          <p class="muted" id="resumenPrestamos" aria-live="polite">Consultando movimientos...</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Lector</th><th scope="col">Libro / ejemplar</th><th scope="col">Préstamo</th><th scope="col">Vencimiento</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tablaPrestamos"><tr><td colspan="6">Cargando...</td></tr></tbody></table></div>
+          <div class="acciones-paginacion"><button type="button" class="btn secondary sm" id="prestamosAnterior">Anterior</button>
+            <span id="paginaPrestamos" class="muted">Página 1</span><button type="button" class="btn secondary sm" id="prestamosSiguiente">Siguiente</button></div>
+        </div>
+        <div class="panel" id="panelPrestamosPropios">
+          <div class="panel-head"><div><h3>Mis préstamos</h3><p class="muted">Historial personal; no puedes consultar los movimientos de otra persona.</p></div>
+            <button type="button" class="btn secondary sm" id="recargarMisPrestamos">Actualizar</button></div>
+          <p class="muted" id="resumenMisPrestamos">Consultando tus préstamos...</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Libro</th><th scope="col">Ejemplar</th><th scope="col">Fecha de préstamo</th><th scope="col">Fecha límite</th><th scope="col">Estado</th></tr></thead>
+            <tbody id="tablaMisPrestamos"><tr><td colspan="5">Cargando...</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="vista" id="vista-miembros">
+        <div class="head"><div><h1 class="page-title">Lectores de Biblioteca Atlas</h1>
+          <p class="sub">Ser lector y tener un rol de trabajo son cosas distintas. Puedes ser lector y operador a la vez.</p>
+        </div><button type="button" class="btn oculto" id="nuevoMiembro">Registrar lector</button></div>
+        <div class="panel oculto" id="panelSolicitudesLectura">
+          <div class="panel-head"><div><h3>Solicitudes de membresía pendientes</h3><p class="muted" id="resumenSolicitudes">Consultando solicitudes...</p></div>
+            <button type="button" class="btn secondary sm" id="recargarSolicitudes">Actualizar solicitudes</button></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Solicitada</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tablaSolicitudes"><tr><td colspan="4">Cargando...</td></tr></tbody></table></div>
+        </div>
+        <div class="panel oculto" id="panelAdministrarMiembros">
+          <form id="formBuscarMiembros" class="fila-busqueda"><label class="sr-only" for="buscarMiembros">Buscar miembros</label>
+            <input id="buscarMiembros" class="field search" placeholder="Buscar por nombre, correo o matrícula" maxlength="100">
+            <button class="btn secondary" type="submit">Buscar</button></form>
+          <p class="muted" id="resumenMiembros" aria-live="polite">Cargando...</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Matrícula</th><th scope="col">Teléfono</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tablaMiembros"><tr><td colspan="6">Cargando...</td></tr></tbody></table></div>
+          <div class="acciones-paginacion"><button class="btn secondary sm" type="button" id="miembrosAnterior">Anterior</button>
+            <span class="muted" id="paginaMiembros">Página 1</span><button class="btn secondary sm" type="button" id="miembrosSiguiente">Siguiente</button></div>
+        </div>
+        <div class="panel oculto" id="editorMiembro">
+          <div class="panel-head"><h3 id="tituloEditorMiembro">Nuevo lector</h3>
+            <button type="button" class="btn secondary sm" id="cancelarMiembro">Cancelar</button></div>
+          <form id="formMiembro" class="form-grid">
+            <div class="form-item wide" id="campoUsuarioMiembro"><label for="usuarioMiembro">Cuenta de usuario existente *</label>
+              <select id="usuarioMiembro" class="field" required><option value="">Selecciona una cuenta sin perfil de lector</option></select>
+              <span class="muted">Si falta la persona, primero debe crear su cuenta en la pantalla de registro.</span></div>
+            <div class="form-item"><label for="matriculaMiembro">Matrícula (opcional, única)</label>
+              <input id="matriculaMiembro" class="field" maxlength="60" placeholder="Ej. ATL-LECT-001"></div>
+            <div class="form-item"><label for="telefonoMiembro">Teléfono (opcional)</label>
+              <input id="telefonoMiembro" class="field" maxlength="30" placeholder="Ej. 5512345678"></div>
+            <div class="form-item wide"><button type="submit" id="guardarMiembro" class="btn">Guardar lector</button></div>
+          </form>
+        </div>
+        <div class="panel oculto" id="panelMiembroPersonal">
+          <div class="panel-head"><h3>Mi membresía de biblioteca</h3></div>
+          <p id="mensajeMiembroPersonal" class="muted">Consultando...</p>
+          <div id="formSolicitudContenedor" class="oculto">
+            <p class="muted">Solicita tu membresía. El administrador verá tu solicitud pendiente y decidirá si aprobarla.</p>
+            <form id="formSolicitarMembresia" class="form-grid">
+              <div class="form-item"><label for="telefonoSolicitud">Teléfono (opcional)</label><input id="telefonoSolicitud" class="field" maxlength="30" placeholder="Ej. 5512345678"></div>
+              <div class="form-item"><label>&nbsp;</label><button type="submit" class="btn" id="botonSolicitarMembresia">Solicitar ser lector</button></div>
+            </form>
+          </div>
+        </div>
+        <p class="muted">El historial de préstamos y devoluciones se consulta en la sección Préstamos. Deshabilitar un lector impide nuevos préstamos, pero conserva el historial.</p>
+      </section>
+
+      <section class="vista" id="vista-perfil">
+        <div class="head"><div><h1 class="page-title">Mi perfil</h1><p class="sub">Consulta la información de tu cuenta.</p></div></div>
+        <div class="panel perfil-panel"><div class="perfil-avatar" id="inicialesPerfil">AT</div><div><span class="etiqueta">CUENTA ACTIVA</span><h2 id="nombrePerfil">—</h2><p id="correoPerfil">—</p><p class="detalle-perfil">ID de usuario: <b id="idPerfil">—</b></p>
+          <p class="detalle-perfil">Los roles indican permisos de trabajo. El perfil de lector se gestiona por separado en «Lectores».</p>
+          <div id="rolesPerfil" class="lista-roles"></div></div></div>
+      </section>
+
+      <section class="vista" id="vista-usuarios">
+        <div class="head"><div><h1 class="page-title">Usuarios y operadores</h1><p class="sub">El administrador puede registrar operadores. Solo el superadministrador puede reasignar roles de cuentas existentes.</p></div><button type="button" id="recargarUsuarios" class="btn secondary">Actualizar lista</button></div>
+        <div class="panel" id="panelRegistrarOperador">
+          <div class="panel-head"><h3>Registrar operador del sistema</h3></div>
+          <p class="muted">Crea una cuenta con el rol de operador, sin otorgar automáticamente permisos bibliotecarios. Si ya tiene cuenta, el superadministrador puede asignarle ese rol desde la tabla de abajo.</p>
+          <form id="formRegistrarOperador" class="form-grid">
+            <div class="form-item"><label for="nombreOperador">Nombre completo *</label><input id="nombreOperador" class="field" minlength="2" maxlength="150" required></div>
+            <div class="form-item"><label for="correoOperador">Correo autorizado *</label><input id="correoOperador" class="field" type="email" required></div>
+            <div class="form-item"><label for="claveOperador">Contraseña inicial *</label><input id="claveOperador" class="field" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+            <div class="form-item"><label>&nbsp;</label><button id="botonRegistrarOperador" type="submit" class="btn">Registrar operador</button></div>
+          </form>
+          <p class="muted">La contraseña debe contener mayúscula, minúscula, número y símbolo. Entrégala por un canal seguro y no la guardes en documentos compartidos.</p>
+        </div>
+        <div class="panel"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Roles</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead><tbody id="tablaUsuarios"><tr><td colspan="6">Cargando...</td></tr></tbody></table></div></div>
+        <div class="panel oculto" id="panelEditarRoles">
+          <div class="panel-head"><h3 id="tituloEditarRoles">Asignar roles</h3><button type="button" class="btn secondary sm" id="cancelarRoles">Cancelar</button></div>
+          <form id="formEditarRoles" class="form-grid">
+            <fieldset class="roles-editables"><legend>Roles de trabajo</legend>
+              <label><input type="checkbox" value="SUPER_ADMIN" name="rolAsignar"> Superadministrador</label>
+              <label><input type="checkbox" value="ADMIN" name="rolAsignar"> Administrador</label>
+              <label><input type="checkbox" value="MANAGER" name="rolAsignar"> Responsable de proyectos</label>
+              <label><input type="checkbox" value="OPERATOR" name="rolAsignar"> Operador</label>
+              <label><input type="checkbox" value="AUDITOR" name="rolAsignar"> Auditor</label>
+            </fieldset>
+            <div class="form-item wide"><button type="submit" class="btn" id="guardarRoles">Guardar roles</button></div>
+          </form>
+          <p class="muted">Esta acción reemplaza la lista completa de roles; conserva marcados los que deba mantener. No modifica la membresía de lector.</p>
+        </div>
+      </section>
+
+
+      <section class="vista" id="vista-proyectos">
+        <div class="head"><div><h1 class="page-title">Proyectos</h1>
+          <p class="sub">Consulta proyectos autorizados, gestiona sus integrantes y administra el avance.</p></div>
+          <button type="button" class="btn oculto" id="nuevoProyecto">+ Nuevo proyecto</button></div>
+        <div class="panel">
+          <form id="formFiltroProyectos" class="filters">
+            <label class="sr-only" for="buscarProyectos">Buscar proyecto</label>
+            <input class="field search" id="buscarProyectos" placeholder="Buscar por nombre o descripción" maxlength="120">
+            <label class="sr-only" for="estadoFiltroProyecto">Estado</label>
+            <select class="field" id="estadoFiltroProyecto"><option value="">Todos los estados</option><option value="PLANNING">Planeación</option><option value="ACTIVE">Activo</option><option value="COMPLETED">Completado</option></select>
+            <button type="submit" class="btn secondary">Buscar</button>
+          </form>
+          <div class="panel-head"><h3>Proyectos disponibles</h3><span class="muted" id="resumenProyectos">Consultando proyectos...</span></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Proyecto</th><th scope="col">Responsable</th><th scope="col">Estado</th><th scope="col">Fechas</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tablaProyectos"><tr><td colspan="5">Cargando...</td></tr></tbody></table></div>
+          <div class="acciones-paginacion"><button type="button" class="btn secondary sm" id="proyectosAnterior">Anterior</button>
+            <span class="muted" id="paginaProyectos">Página 1</span><button type="button" class="btn secondary sm" id="proyectosSiguiente">Siguiente</button></div>
+        </div>
+        <div class="panel oculto" id="editorProyecto">
+          <div class="panel-head"><h3 id="tituloEditorProyecto">Nuevo proyecto</h3><button type="button" class="btn secondary sm" id="cancelarProyecto">Cancelar</button></div>
+          <form id="formProyecto" class="form-grid">
+            <div class="form-item wide"><label for="nombreProyecto">Nombre *</label><input id="nombreProyecto" class="field" minlength="5" maxlength="180" required></div>
+            <div class="form-item wide"><label for="descripcionProyecto">Descripción</label><textarea id="descripcionProyecto" class="field" maxlength="3000" rows="3"></textarea></div>
+            <div class="form-item"><label for="inicioProyecto">Fecha de inicio</label><input type="date" id="inicioProyecto" class="field"></div>
+            <div class="form-item"><label for="finProyecto">Fecha de fin</label><input type="date" id="finProyecto" class="field"></div>
+            <div class="form-item"><label for="estadoProyecto">Estado</label><select id="estadoProyecto" class="field"><option value="PLANNING">Planeación</option><option value="ACTIVE">Activo</option><option value="COMPLETED">Completado</option></select></div>
+            <div class="form-item"><label>&nbsp;</label><button type="submit" class="btn" id="guardarProyecto">Guardar proyecto</button></div>
+          </form>
+          <p class="muted">Quien crea el proyecto será su responsable. Después podrás seleccionar integrantes por su nombre, sin memorizar correos.</p>
+        </div>
+        <div class="panel oculto" id="detalleProyecto">
+          <div class="panel-head"><div><h3 id="nombreDetalleProyecto">Detalle del proyecto</h3><p class="muted" id="resumenDetalleProyecto"></p></div>
+            <div class="acciones-catalogo"><button type="button" class="btn secondary sm oculto" id="editarProyecto">Editar</button>
+              <button type="button" class="btn danger sm oculto" id="bajaProyecto">Dar de baja</button>
+              <button type="button" class="btn secondary sm" id="cerrarDetalleProyecto">Cerrar</button></div></div>
+          <p id="descripcionDetalleProyecto" class="muted"></p><button type="button" class="btn secondary sm" id="verTareasProyecto">Ver tareas de este proyecto</button>
+          <h3>Integrantes del proyecto</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Función</th><th scope="col" id="accionMiembrosProyecto" class="oculto">Acción</th></tr></thead>
+            <tbody id="tablaMiembrosProyecto"><tr><td colspan="4">Consultando...</td></tr></tbody></table></div>
+          <form id="formMiembroProyecto" class="filters oculto" style="margin-top:20px">
+            <label class="sr-only" for="correoMiembroProyecto">Selecciona un integrante autorizado</label>
+            <select class="field search" id="correoMiembroProyecto" required aria-label="Selecciona integrante">
+              <option value="">Selecciona una persona...</option>
+            </select>
+            <button type="submit" class="btn" id="agregarMiembroProyecto">Añadir integrante</button>
+          </form>
+          <p id="ayudaMiembrosProyecto" class="muted oculto">Aparecen cuentas activas con roles de trabajo que todavía no pertenecen al proyecto. Los cambios de roles se reflejan al actualizar la lista.</p>
+          <button type="button" class="btn secondary sm oculto" id="actualizarOpcionesProyecto">Actualizar personas disponibles</button>
+        </div>
+      </section>
+
+
+      <section class="vista" id="vista-tareas">
+        <div class="head"><div><h1 class="page-title">Tareas</h1>
+          <p class="sub">Consulta tus asignaciones, da seguimiento al trabajo y registra los cambios de estado.</p></div>
+          <button type="button" class="btn oculto" id="nuevaTarea">+ Nueva tarea</button></div>
+        <div class="panel">
+          <form id="formFiltroTareas" class="filters">
+            <input class="field search" id="buscarTareas" placeholder="Buscar por título o descripción" maxlength="120" aria-label="Buscar tareas">
+            <select class="field" id="proyectoFiltroTarea" aria-label="Filtrar proyecto"><option value="">Todos mis proyectos</option></select>
+            <select class="field" id="estadoFiltroTarea" aria-label="Filtrar estado">
+              <option value="">Todos los estados</option><option value="TODO">Por hacer</option><option value="IN_PROGRESS">En progreso</option>
+              <option value="IN_REVIEW">En revisión</option><option value="DONE">Completada</option>
+            </select>
+            <label class="filtro-checkbox"><input type="checkbox" id="soloMisTareas"> Solo mis tareas</label>
+            <button type="submit" class="btn secondary">Buscar</button>
+          </form>
+          <div class="panel-head"><h3 id="tituloListaTareas">Tareas disponibles</h3><span class="muted" id="resumenTareas">Consultando tareas...</span></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Tarea</th><th scope="col">Proyecto</th><th scope="col">Estado</th><th scope="col">Prioridad</th><th scope="col">Fecha límite</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tablaTareas"><tr><td colspan="6">Cargando tareas...</td></tr></tbody></table></div>
+          <div class="acciones-paginacion"><button type="button" class="btn secondary sm" id="tareasAnterior">Anterior</button>
+            <span class="muted" id="paginaTareas">Página 1</span><button type="button" class="btn secondary sm" id="tareasSiguiente">Siguiente</button></div>
+        </div>
+        <div class="panel oculto" id="editorTarea">
+          <div class="panel-head"><h3 id="tituloEditorTarea">Nueva tarea</h3><button type="button" class="btn secondary sm" id="cancelarTarea">Cancelar</button></div>
+          <form id="formTarea" class="form-grid">
+            <div class="form-item wide" id="grupoProyectoNuevaTarea"><label for="proyectoNuevaTarea">Proyecto *</label>
+              <select class="field" id="proyectoNuevaTarea" required><option value="">Selecciona proyecto</option></select></div>
+            <div class="form-item wide"><label for="tituloTarea">Título *</label><input id="tituloTarea" class="field" minlength="3" maxlength="180" required></div>
+            <div class="form-item wide"><label for="descripcionTarea">Descripción</label><textarea id="descripcionTarea" class="field" maxlength="3000" rows="3"></textarea></div>
+            <div class="form-item"><label for="prioridadTarea">Prioridad</label><select class="field" id="prioridadTarea">
+              <option value="LOW">Baja</option><option value="MEDIUM" selected>Media</option><option value="HIGH">Alta</option><option value="URGENT">Urgente</option></select></div>
+            <div class="form-item"><label for="fechaLimiteTarea">Fecha límite</label><input type="date" class="field" id="fechaLimiteTarea"></div>
+            <div class="form-item wide"><button type="submit" class="btn" id="guardarTarea">Guardar tarea</button></div>
+          </form>
+          <p class="muted">Después de crearla, abre su detalle para asignar integrantes del proyecto.</p>
+        </div>
+        <div class="panel oculto" id="detalleTarea">
+          <div class="panel-head"><div><h3 id="nombreDetalleTarea">Detalle de tarea</h3><p class="muted" id="resumenDetalleTarea"></p></div>
+            <div class="acciones-catalogo"><button type="button" class="btn secondary sm oculto" id="editarTarea">Editar</button>
+              <button type="button" class="btn danger sm oculto" id="bajaTarea">Dar de baja</button>
+              <button type="button" class="btn secondary sm" id="cerrarDetalleTarea">Cerrar</button></div></div>
+          <p id="descripcionDetalleTarea" class="muted"></p>
+          <div id="panelCambiarEstadoTarea" class="filtro-estado-tarea oculto">
+            <label for="estadoNuevoTarea">Actualizar estado</label>
+            <select class="field" id="estadoNuevoTarea"><option value="TODO">Por hacer</option>
+              <option value="IN_PROGRESS">En progreso</option><option value="IN_REVIEW">En revisión</option><option value="DONE">Completada</option></select>
+            <button type="button" class="btn" id="guardarEstadoTarea">Guardar estado</button>
+          </div>
+          <h3>Personas asignadas</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col" id="accionAsignadosTarea" class="oculto">Acción</th></tr></thead>
+            <tbody id="tablaAsignadosTarea"><tr><td colspan="3">Cargando...</td></tr></tbody></table></div>
+          <form id="formAsignarTarea" class="filters oculto" style="margin-top:18px">
+            <select class="field search" id="personaAsignableTarea" required aria-label="Seleccionar integrante para asignar"><option value="">Selecciona integrante del proyecto</option></select>
+            <button type="submit" class="btn" id="botonAsignarTarea">Asignar</button>
+          </form>
+          <p class="muted" id="ayudaAsignacionTarea">Solo se pueden asignar integrantes activos del proyecto con un rol ejecutor. Los auditores no reciben tareas operativas.</p>
+          <div class="seguimientos-cabecera">
+            <div><h3>Seguimientos y comentarios</h3><p class="muted">Avances del equipo. Los más recientes aparecen primero.</p></div>
+            <span class="muted" id="contadorSeguimientosTarea">—</span>
+          </div>
+          <form id="formSeguimientoTarea" class="seguimiento-form oculto">
+            <label for="comentarioSeguimientoTarea">Añadir un seguimiento</label>
+            <textarea class="field" id="comentarioSeguimientoTarea" maxlength="2000" rows="3" required placeholder="Describe qué hiciste o qué necesitas del equipo..."></textarea>
+            <div class="seguimiento-acciones"><span class="muted">Máximo 2000 caracteres. No incluyas contraseñas ni datos privados.</span>
+              <button type="submit" class="btn" id="enviarSeguimientoTarea">Publicar seguimiento</button></div>
+          </form>
+          <div class="lista-seguimientos" id="listaSeguimientosTarea" aria-live="polite"><p class="muted">Abre una tarea para ver sus comentarios.</p></div>
+          <div class="acciones-paginacion" id="paginadorSeguimientosTarea">
+            <button type="button" class="btn secondary sm" id="seguimientosAnterior">Más recientes</button>
+            <span class="muted" id="paginaSeguimientosTarea">Página 1</span>
+            <button type="button" class="btn secondary sm" id="seguimientosSiguiente">Más antiguos</button>
+          </div>
+          <h3>Historial de estados</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Fecha</th><th scope="col">Persona</th><th scope="col">Anterior</th><th scope="col">Nuevo</th></tr></thead>
+            <tbody id="tablaHistorialTarea"><tr><td colspan="4">Consultando historial...</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="vista" id="vista-notificaciones">
+        <div class="head"><div><h1 class="page-title">Mis notificaciones</h1><p class="sub">Avisos personales sobre las tareas y proyectos donde participas.</p></div>
+          <button type="button" class="btn secondary" id="recargarNotificaciones">Actualizar avisos</button></div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Centro de notificaciones</h3><p class="muted" id="resumenNotificaciones" aria-live="polite">Consultando...</p></div>
+            <button type="button" class="btn secondary sm" id="marcarTodasNotificaciones">Marcar todas como leídas</button></div>
+          <label class="filtro-checkbox" for="soloNoLeidas"><input type="checkbox" id="soloNoLeidas"> Mostrar solo no leídas</label>
+          <div id="listaNotificaciones" class="lista-notificaciones" aria-live="polite"><p class="muted">Entra en esta sección para consultar tus avisos.</p></div>
+          <div class="acciones-paginacion"><button type="button" id="notificacionesAnterior" class="btn secondary sm">Anterior</button>
+            <span id="paginaNotificaciones" class="muted">Página 1</span><button type="button" id="notificacionesSiguiente" class="btn secondary sm">Siguiente</button></div>
+          <p class="muted nota-auditoria">Los avisos se actualizan periódicamente mientras tengas sesión. No se envían correos ni mensajes externos.</p>
+        </div>
+      </section>
+
+      <section class="vista" id="vista-reportes">
+        <div class="head"><div><h1 class="page-title">Reportes y estadísticas</h1>
+          <p class="sub">Indicadores calculados con los datos reales de biblioteca y proyectos. Consulta de solo lectura.</p></div>
+          <button type="button" id="recargarReportes" class="btn secondary">Actualizar datos</button></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Periodo de movimientos</h3><span class="muted">Fechas de Ciudad de México · Máximo 366 días</span></div>
+          <form id="formFiltroReportes" class="filters filtro-reportes">
+            <div class="form-item"><label for="fechaDesdeReportes">Desde</label><input type="date" id="fechaDesdeReportes" class="field" required></div>
+            <div class="form-item"><label for="fechaHastaReportes">Hasta</label><input type="date" id="fechaHastaReportes" class="field" required></div>
+            <button type="submit" class="btn">Consultar periodo</button>
+          </form>
+          <p class="muted" id="estadoReportes" role="status" aria-live="polite">Abre Reportes para consultar tus estadísticas.</p>
+          <p class="muted nota-auditoria">Los totales de inventario y el estado de proyectos y tareas reflejan la situación <strong>actual</strong>. Préstamos registrados, devoluciones y tareas creadas utilizan el periodo seleccionado.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Biblioteca</h3><button type="button" id="exportarBiblioteca" class="btn secondary sm">Descargar actividad CSV</button></div>
+          <p class="muted">Inventario y préstamos activos a la fecha de consulta.</p>
+          <div class="estadisticas-reportes" id="resumenBibliotecaReportes" aria-live="polite"><p class="muted">Sin consultar</p></div>
+          <div class="panel-head"><h3>Préstamos y devoluciones por día</h3><span class="muted">Últimos 14 días del periodo en pantalla · El CSV incluye todos</span></div>
+          <div id="actividadReportes" class="actividad-reportes" aria-live="polite"><p class="muted">Sin consultar</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Proyectos y tareas</h3><button type="button" id="exportarPms" class="btn secondary sm">Descargar asignaciones CSV</button></div>
+          <div class="estadisticas-reportes" id="resumenPmsReportes" aria-live="polite"><p class="muted">Sin consultar</p></div>
+          <h3 class="subtitulo-reporte">Trabajo asignado por persona</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Persona</th><th scope="col">Por hacer</th><th scope="col">En progreso</th><th scope="col">En revisión</th><th scope="col">Completadas</th><th scope="col">Total</th></tr></thead>
+            <tbody id="tablaAsignacionesReportes"><tr><td colspan="6">Sin consultar</td></tr></tbody></table></div>
+          <p class="muted nota-auditoria" id="notaAsignacionesReportes">Se cuentan asignaciones individuales; una misma tarea puede aparecer asignada a varias personas. Máximo 500 personas por reporte.</p>
+        </div>
+      </section>
+
+      <section class="vista" id="vista-auditoria">
+        <div class="head"><div><h1 class="page-title">Auditoría del sistema</h1><p class="sub">Historial de actividades de biblioteca y proyectos. Consulta de solo lectura para personal autorizado.</p></div>
+          <button type="button" id="recargarAuditoria" class="btn secondary">Actualizar registros</button></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Consultar movimientos</h3><span class="muted">Fechas y horas de Ciudad de México</span></div>
+          <form id="filtroAuditoria" class="form-grid filtro-auditoria">
+            <div class="form-item"><label for="entidadAuditoria">Área / entidad</label><select id="entidadAuditoria" class="field">
+              <option value="">Todas las entidades</option><option value="configuraciones">Configuraciones</option><option value="archivos_adjuntos">Archivos adjuntos</option>
+              <option value="usuarios">Usuarios</option><option value="usuario_rol">Roles de usuarios</option><option value="sesiones">Sesiones</option>
+              <option value="libros">Libros</option><option value="ejemplares">Ejemplares</option><option value="miembros">Lectores</option>
+              <option value="prestamos">Préstamos</option><option value="devoluciones">Devoluciones</option>
+              <option value="proyectos">Proyectos</option><option value="tareas">Tareas</option><option value="seguimientos">Seguimientos</option>
+            </select></div>
+            <div class="form-item"><label for="accionAuditoria">Acción exacta (opcional)</label><input id="accionAuditoria" class="field" maxlength="100" placeholder="Ej. PRESTAMO_REGISTRADO"></div>
+            <div class="form-item"><label for="usuarioAuditoria">ID de usuario (opcional)</label><input id="usuarioAuditoria" class="field" type="number" min="1" step="1" placeholder="ID de cuenta"></div>
+            <div class="form-item"><label for="desdeAuditoria">Desde</label><input id="desdeAuditoria" class="field" type="date"></div>
+            <div class="form-item"><label for="hastaAuditoria">Hasta</label><input id="hastaAuditoria" class="field" type="date"></div>
+            <div class="acciones-auditoria"><button class="btn" type="submit">Aplicar filtros</button>
+              <button class="btn secondary" type="button" id="limpiarAuditoria">Limpiar</button></div>
+          </form>
+          <div class="panel-head"><h3>Movimientos registrados</h3><span id="totalAuditoria" class="muted" aria-live="polite">Sin consultar</span></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Fecha</th><th scope="col">Persona</th><th scope="col">Acción</th><th scope="col">Entidad / ID</th><th scope="col">Detalle</th></tr></thead>
+            <tbody id="tablaAuditoria"><tr><td colspan="5">Abre Auditoría para consultar registros.</td></tr></tbody></table></div>
+          <div class="acciones-paginacion"><button type="button" id="auditoriaAnterior" class="btn secondary sm">Anterior</button>
+            <span id="paginaAuditoria" class="muted">Página 1</span><button type="button" id="auditoriaSiguiente" class="btn secondary sm">Siguiente</button></div>
+          <p class="muted nota-auditoria">No permite editar ni eliminar registros. El historial comprende las operaciones que generan registros de auditoría; no es una captura de todos los accesos y consultas.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <div id="aviso" class="aviso oculto" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

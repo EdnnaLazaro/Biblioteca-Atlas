@@ -1,0 +1,58 @@
+@base = http://localhost:3000
+@accessToken = ACCESS_TOKEN_DE_DEMOSTRACION
+@refreshToken = REFRESH_TOKEN_DE_DEMOSTRACION
+
+GET {{base}}/api/health
+
+### Registro con dominio institucional autorizado
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Ana Perez",
+  "correo": "ana@atlas.edu.mx",
+  "password": "ContrasenaFuerte1!"
+}
+
+### Login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "ana@atlas.edu.mx",
+  "password": "ContrasenaFuerte1!"
+}
+
+### Mi perfil
+GET {{base}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Renovación de sesión e invalidación del refresh token anterior
+POST {{base}}/api/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "{{refreshToken}}" }
+
+### Cierre de sesión e invalidación del refresh token
+POST {{base}}/api/auth/logout
+Content-Type: application/json
+
+{ "refreshToken": "{{refreshToken}}" }
+
+### Lista usuarios: requiere ADMIN o SUPER_ADMIN
+GET {{base}}/api/usuarios
+Authorization: Bearer {{accessToken}}
+
+### Solo SUPER_ADMIN puede asignar roles
+PUT {{base}}/api/usuarios/2/roles
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "roles": ["MANAGER", "AUDITOR"] }
+
+### Activar/desactivar usuario: ADMIN o SUPER_ADMIN
+PATCH {{base}}/api/usuarios/2/estado
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "activo": false }
